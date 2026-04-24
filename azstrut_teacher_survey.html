@@ -1,0 +1,190 @@
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font-sans); }
+  .survey-wrap { max-width: 660px; padding: 2rem 0; }
+  .survey-header { margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 0.5px solid var(--color-border-tertiary); }
+  .org-label { font-size: 12px; font-weight: 500; color: var(--color-text-secondary); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px; }
+  .survey-title { font-size: 22px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 8px; }
+  .survey-desc { font-size: 14px; color: var(--color-text-secondary); line-height: 1.6; }
+  .section { margin-bottom: 2rem; }
+  .section-heading { font-size: 13px; font-weight: 500; color: var(--color-text-secondary); letter-spacing: 0.07em; text-transform: uppercase; margin-bottom: 1rem; padding-bottom: 6px; border-bottom: 0.5px solid var(--color-border-tertiary); }
+  .field { margin-bottom: 1.25rem; }
+  .field label { display: block; font-size: 14px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 6px; }
+  .field .hint { font-size: 12px; color: var(--color-text-secondary); margin-bottom: 6px; }
+  .field input[type="text"], .field input[type="number"], .field textarea, .field select {
+    width: 100%; font-size: 14px; padding: 8px 12px;
+    border: 0.5px solid var(--color-border-secondary); border-radius: var(--border-radius-md);
+    background: var(--color-background-primary); color: var(--color-text-primary);
+  }
+  .field textarea { min-height: 90px; resize: vertical; line-height: 1.6; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .required { color: #D85A30; margin-left: 2px; }
+  .star-row { display: flex; gap: 8px; align-items: center; margin-top: 4px; }
+  .star { font-size: 28px; cursor: pointer; color: var(--color-border-secondary); transition: color 0.1s; line-height: 1; user-select: none; }
+  .star.active { color: #EF9F27; }
+  .star-label { font-size: 13px; color: var(--color-text-secondary); margin-left: 6px; }
+  .involve-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+  .involve-opt { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); cursor: pointer; font-size: 14px; color: var(--color-text-primary); background: var(--color-background-primary); transition: border-color 0.1s, background 0.1s; }
+  .involve-opt:hover { border-color: var(--color-border-primary); background: var(--color-background-secondary); }
+  .involve-opt input[type="radio"] { accent-color: #185FA5; }
+  .checkbox-opt { display: flex; align-items: flex-start; gap: 8px; padding: 10px 12px; border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); cursor: pointer; font-size: 14px; color: var(--color-text-primary); background: var(--color-background-primary); transition: border-color 0.1s, background 0.1s; }
+  .checkbox-opt:hover { border-color: var(--color-border-primary); background: var(--color-background-secondary); }
+  .checkbox-opt input[type="checkbox"] { accent-color: #185FA5; margin-top: 1px; flex-shrink: 0; }
+  .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+  .submit-area { margin-top: 2rem; padding-top: 1.5rem; border-top: 0.5px solid var(--color-border-tertiary); display: flex; align-items: center; gap: 16px; }
+  .submit-btn { padding: 10px 28px; font-size: 14px; font-weight: 500; color: var(--color-text-primary); background: var(--color-background-primary); border: 0.5px solid var(--color-border-secondary); border-radius: var(--border-radius-md); cursor: pointer; transition: background 0.15s, transform 0.1s; }
+  .submit-btn:hover { background: var(--color-background-secondary); }
+  .submit-btn:active { transform: scale(0.98); }
+  .submit-btn.primary { background: #185FA5; color: #fff; border-color: #185FA5; }
+  .submit-btn.primary:hover { background: #0C447C; border-color: #0C447C; }
+  .note { font-size: 12px; color: var(--color-text-secondary); }
+  .success-banner { display: none; padding: 14px 16px; background: var(--color-background-success); border: 0.5px solid var(--color-border-success); border-radius: var(--border-radius-md); font-size: 14px; color: var(--color-text-success); margin-top: 1rem; }
+</style>
+
+<div class="survey-wrap">
+  <div class="survey-header">
+    <p class="org-label">AZStRUT — End-of-Year Partner Survey</p>
+    <h1 class="survey-title">Computer Repair & Maintenance Program — Teacher Survey</h1>
+    <p class="survey-desc">Thank you for partnering with AZStRUT this school year. Please take a few minutes to share your experience and help us plan for the year ahead. Your input directly shapes our programs.</p>
+  </div>
+
+  <form id="survey-form">
+
+    <div class="section">
+      <p class="section-heading">Section 1 — About you & your program</p>
+
+      <div class="two-col">
+        <div class="field">
+          <label>Teacher name <span class="required">*</span></label>
+          <input type="text" placeholder="First and last name" required />
+        </div>
+        <div class="field">
+          <label>School name <span class="required">*</span></label>
+          <input type="text" placeholder="Full school name" required />
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Classes you teach <span class="required">*</span></label>
+        <p class="hint">List all classes related to computer repair and maintenance (e.g., "IT Essentials, Computer Hardware Fundamentals")</p>
+        <input type="text" placeholder="Class 1, Class 2, Class 3…" required />
+      </div>
+
+      <div class="field">
+        <label>Total students enrolled in your program <span class="required">*</span></label>
+        <p class="hint">Combined enrollment across all your repair & maintenance classes</p>
+        <input type="number" placeholder="e.g., 45" min="1" style="max-width: 180px;" required />
+      </div>
+    </div>
+
+    <div class="section">
+      <p class="section-heading">Section 2 — Your experience with AZStRUT</p>
+
+      <div class="field">
+        <label>Overall rating of your AZStRUT partnership this year <span class="required">*</span></label>
+        <p class="hint">Click a star to rate your experience</p>
+        <div class="star-row" id="star-group">
+          <span class="star" data-val="1">&#9733;</span>
+          <span class="star" data-val="2">&#9733;</span>
+          <span class="star" data-val="3">&#9733;</span>
+          <span class="star" data-val="4">&#9733;</span>
+          <span class="star" data-val="5">&#9733;</span>
+          <span class="star-label" id="star-label">Not yet rated</span>
+        </div>
+        <input type="hidden" id="rating-val" value="" />
+      </div>
+
+      <div class="field">
+        <label>What aspects of the partnership worked well this year?</label>
+        <textarea placeholder="Share what you found most valuable about working with AZStRUT…"></textarea>
+      </div>
+
+      <div class="field">
+        <label>What could AZStRUT do better?</label>
+        <textarea placeholder="Any suggestions for improving communication, resources, scheduling, or support…"></textarea>
+      </div>
+    </div>
+
+    <div class="section">
+      <p class="section-heading">Section 3 — Looking ahead</p>
+
+      <div class="field">
+        <label>How involved would you like your students to be with AZStRUT in the coming school year? <span class="required">*</span></label>
+        <div class="involve-grid">
+          <label class="involve-opt"><input type="radio" name="involvement" value="more" /> More involved than this year</label>
+          <label class="involve-opt"><input type="radio" name="involvement" value="same" /> About the same as this year</label>
+          <label class="involve-opt"><input type="radio" name="involvement" value="less" /> Less involved than this year</label>
+          <label class="involve-opt"><input type="radio" name="involvement" value="unsure" /> Not sure yet</label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>What types of projects would you like your students to work on? <span class="required">*</span></label>
+        <p class="hint">Select all that apply</p>
+        <div class="projects-grid">
+          <label class="checkbox-opt"><input type="checkbox" value="device-refurb" /> Device refurbishment & repair</label>
+          <label class="checkbox-opt"><input type="checkbox" value="data-destruction" /> Hard drive data destruction</label>
+          <label class="checkbox-opt"><input type="checkbox" value="bulk-processing" /> Bulk equipment processing</label>
+          <label class="checkbox-opt"><input type="checkbox" value="sorting" /> Sorting & inventory</label>
+          <label class="checkbox-opt"><input type="checkbox" value="community-events" /> Community donation events</label>
+          <label class="checkbox-opt"><input type="checkbox" value="lab-upgrades" /> Classroom/lab equipment upgrades</label>
+          <label class="checkbox-opt"><input type="checkbox" value="internship" /> Internship or work-experience placements</label>
+          <label class="checkbox-opt"><input type="checkbox" value="other-proj" /> Other (describe below)</label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Describe any specific project ideas or goals for your students</label>
+        <textarea placeholder="Feel free to share any project ideas, skill areas you want students to develop, or partnership goals for next year…"></textarea>
+      </div>
+
+      <div class="field">
+        <label>Anything else you'd like AZStRUT to know?</label>
+        <textarea placeholder="Open comments, questions, or additional feedback…"></textarea>
+      </div>
+    </div>
+
+    <div class="submit-area">
+      <button type="submit" class="submit-btn primary">Submit survey</button>
+      <span class="note">Fields marked <span style="color:#D85A30;">*</span> are required</span>
+    </div>
+
+    <div class="success-banner" id="success-msg">
+      Thank you! Your response has been submitted. AZStRUT will be in touch as we plan for the upcoming year.
+    </div>
+
+  </form>
+</div>
+
+<script>
+  const stars = document.querySelectorAll('.star');
+  const ratingInput = document.getElementById('rating-val');
+  const starLabel = document.getElementById('star-label');
+  const labels = ['', 'Poor', 'Fair', 'Good', 'Very good', 'Excellent'];
+  let currentRating = 0;
+
+  stars.forEach(star => {
+    star.addEventListener('mouseenter', () => {
+      const v = +star.dataset.val;
+      stars.forEach(s => s.classList.toggle('active', +s.dataset.val <= v));
+    });
+    star.addEventListener('mouseleave', () => {
+      stars.forEach(s => s.classList.toggle('active', +s.dataset.val <= currentRating));
+    });
+    star.addEventListener('click', () => {
+      currentRating = +star.dataset.val;
+      ratingInput.value = currentRating;
+      starLabel.textContent = labels[currentRating];
+      stars.forEach(s => s.classList.toggle('active', +s.dataset.val <= currentRating));
+    });
+  });
+
+  document.getElementById('survey-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    if (!ratingInput.value) { starLabel.textContent = 'Please select a rating'; starLabel.style.color = '#D85A30'; return; }
+    document.getElementById('success-msg').style.display = 'block';
+    this.querySelectorAll('input, textarea, button, select').forEach(el => el.disabled = true);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+</script>
